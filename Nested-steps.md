@@ -1,4 +1,4 @@
-# What's that
+# What is Nested Steps
 Nested steps is a common way to group your test logs into small described pieces. Here is how one of our internal test looks like:
 ![nested steps](https://user-images.githubusercontent.com/4364466/159941652-363622e9-e710-4722-89bb-de674ddcef6c.png)
 
