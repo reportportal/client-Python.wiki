@@ -8,6 +8,8 @@ Let's imagine we have a test for some products ordering flow:
 ```python
 import logging
 
+from web import OrderingSimulator
+
 logging.basicConfig(level=logging.INFO)
 
 logger = logging.getLogger(__name__)
@@ -20,28 +22,30 @@ def test_order_products():
 
     logger.info('Main page displayed')
 
-    OrderingSimulator.log_in()
+    order_simulator = OrderingSimulator()
+
+    order_simulator.log_in()
     logger.info('User logged in')
 
-    products = OrderingSimulator.get_products()
+    products = order_simulator.get_products()
     logger.info('Products page opened')
 
-    product = OrderingSimulator.choose_product()
+    product = order_simulator.choose_product()
     logger.info("Product click event")
 
     logger.info(str(product_count) + " products selected")
 
-    OrderingSimulator.add_product(product, product_count)
+    order_simulator.add_product(product, product_count)
     logger.info(str(product_count) + " products added to the cart")
     assert 5 == product_count
 
-    OrderingSimulator.do_payment(total_price)
+    order_simulator.do_payment(total_price)
     logger.info("Successful payment")
 
-    OrderingSimulator.log_out()
+    order_simulator.log_out()
     logger.info("User logged out")
 ```
 After running this method with our listener we have next results on the Report Portal page:
 ![no step organization](https://user-images.githubusercontent.com/4364466/159941920-3fc22aa2-0bc1-487a-a7d1-1968218485b4.png)
 
-Pretty much stuff with different logic is included in the one single test method. So we can move different operations to separate methods:
+Pretty much stuff with different logic is included in the one single test function. So we can move different operations to separate functions:
