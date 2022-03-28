@@ -14,6 +14,8 @@ logging.basicConfig(level=logging.INFO)
 
 logger = logging.getLogger(__name__)
 
+order_simulator = OrderingSimulator()
+
 
 def test_order_products():
     product_count = 5
@@ -21,8 +23,6 @@ def test_order_products():
     total_price = price * product_count
 
     logger.info('Main page displayed')
-
-    order_simulator = OrderingSimulator()
 
     order_simulator.log_in()
     logger.info('User logged in')
