@@ -225,3 +225,5 @@ def test_order_products():
     logout()
 ```
 Results on the Report Portal page:
+
+![Nested steps](https://user-images.githubusercontent.com/4364466/162948549-68b877b1-039a-4ad4-8d8f-adeacaa621cf.png)
